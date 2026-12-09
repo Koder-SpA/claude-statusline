@@ -1,6 +1,8 @@
 # Status Dashboard
 
-Context, rate limits and session inventory in the Claude Code status line.
+![Status line preview](docs/preview.png)
+
+Context, rate limits and session inventory in the Claude Code status line. Part of the [Koder SpA Claude Code collection](https://github.com/Koder-SpA/claude-mods).
 
 ```
 🕐 18:30  📁 …/Projects/koderspa  🤖 Opus 5/high  ⚡  🧠  cache 99%  ⎇ main*
@@ -47,13 +49,13 @@ not.
 ## Install
 
 ```
-/plugin marketplace add Koder-SpA/claude-mods
-/plugin install statusline@koderspa
-/setup
+/plugin marketplace add Koder-SpA/claude-statusline
+/plugin install statusline@koder-statusline
+/statusline:setup
 ```
 
-`/setup` writes the `statusLine` key in your settings, asking first if
-you already have one. Open a new session afterwards: that setting is read at
+`/statusline:setup` writes the `statusLine` key in your settings, asking first
+if you already have one. Open a new session afterwards: that setting is read at
 startup.
 
 It also installs a small launcher at `~/.claude/statusline-launcher.mjs`,
@@ -61,7 +63,7 @@ and points the setting there rather than into the plugin directory. A
 marketplace install lives under a versioned path, so writing that path straight
 into your settings would break the status line on the next update. The launcher
 resolves the newest installed version on each render, which means you run
-`/setup` once and never again.
+`/statusline:setup` once and never again.
 
 Needs Node 18 or newer, which Claude Code already requires.
 
@@ -111,7 +113,7 @@ stands behind.
 ## Uninstall
 
 ```
-/plugin uninstall statusline@koderspa
+/plugin uninstall statusline@koder-statusline
 ```
 
 Then remove the `statusLine` key from `~/.claude/settings.json`, delete

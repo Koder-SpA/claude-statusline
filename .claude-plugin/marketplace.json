@@ -1,0 +1,28 @@
+{
+  "name": "koder-statusline",
+  "owner": {
+    "name": "Koder SpA",
+    "url": "https://koderspa.com"
+  },
+  "metadata": {
+    "description": "Status line plugin for Claude Code by Koder SpA",
+    "version": "3.0.0"
+  },
+  "plugins": [
+    {
+      "name": "statusline",
+      "source": "./",
+      "description": "Context, rate-limit and inventory gauges in the Claude Code status line. Reads only what Claude Code reports; no transcript parsing and no spend estimates.",
+      "version": "3.0.0",
+      "category": "observability",
+      "keywords": [
+        "statusline",
+        "context",
+        "rate-limits",
+        "observability",
+        "dashboard",
+        "gauges"
+      ]
+    }
+  ]
+}

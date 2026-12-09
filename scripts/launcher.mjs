@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Resolves the installed statusline plugin and runs it.
 //
-// The plugin cache is versioned (…/cost-dashboard/2.0.0/…), so a statusLine
+// The plugin cache is versioned (…/statusline/3.0.0/…), so a statusLine
 // pointing straight at it breaks on every update. This file never moves, so
 // the setting is written once and keeps working.
 
@@ -11,13 +11,14 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), ".claude");
-const MARKETPLACE = "koderspa";
+// The plugin ships from its own marketplace and from the claude-mods one.
+const MARKETPLACES = ["koder-statusline", "koderspa"];
 const NAME = "statusline";
 // The plugin was called cost-dashboard until 3.0.0.
 const LEGACY = "cost-dashboard";
 
-function cacheDir(name) {
-  return path.join(CLAUDE_DIR, "plugins", "cache", MARKETPLACE, name);
+function cacheDir(marketplace, name) {
+  return path.join(CLAUDE_DIR, "plugins", "cache", marketplace, name);
 }
 
 // What the user actually installed. A `marketplace update` downloads a newer
@@ -27,10 +28,12 @@ function installed() {
   try {
     const file = path.join(CLAUDE_DIR, "plugins", "installed_plugins.json");
     const data = JSON.parse(fs.readFileSync(file, "utf8"));
-    for (const name of [NAME, LEGACY]) {
-      const records = data.plugins?.[`${name}@${MARKETPLACE}`];
-      if (Array.isArray(records) && records.length && records[0].version) {
-        return { name, version: records[0].version };
+    for (const marketplace of MARKETPLACES) {
+      for (const name of [NAME, LEGACY]) {
+        const records = data.plugins?.[`${name}@${marketplace}`];
+        if (Array.isArray(records) && records.length && records[0].version) {
+          return { marketplace, name, version: records[0].version };
+        }
       }
     }
   } catch {
@@ -65,13 +68,15 @@ function newest(dir) {
 function resolve() {
   const chosen = installed();
   if (chosen) {
-    const dir = path.join(cacheDir(chosen.name), chosen.version);
+    const dir = path.join(cacheDir(chosen.marketplace, chosen.name), chosen.version);
     if (fs.existsSync(dir)) return dir;
   }
-  for (const name of [NAME, LEGACY]) {
-    const base = cacheDir(name);
-    const version = newest(base);
-    if (version) return path.join(base, version);
+  for (const marketplace of MARKETPLACES) {
+    for (const name of [NAME, LEGACY]) {
+      const base = cacheDir(marketplace, name);
+      const version = newest(base);
+      if (version) return path.join(base, version);
+    }
   }
   return null;
 }
@@ -82,7 +87,7 @@ const target = root && path.join(root, "scripts", "statusline.mjs");
 if (!target || !fs.existsSync(target)) {
   // Uninstalled, or installed somewhere else: say so in one line rather than
   // leaving a blank status bar with no explanation.
-  process.stdout.write("statusline: not installed — run /setup");
+  process.stdout.write("statusline: not installed — run /statusline:setup");
 } else {
   // Imported rather than spawned: the status line runs on every render, and a
   // second process would double its cost. The script reads stdin itself.

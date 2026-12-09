@@ -7,8 +7,8 @@
     "name": "Koder SpA",
     "url": "https://koderspa.com"
   },
-  "homepage": "https://github.com/Koder-SpA/claude-mods",
-  "repository": "https://github.com/Koder-SpA/claude-mods",
+  "homepage": "https://github.com/Koder-SpA/claude-statusline",
+  "repository": "https://github.com/Koder-SpA/claude-statusline",
   "license": "MIT",
   "keywords": [
     "statusline",
