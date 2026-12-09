@@ -2,7 +2,7 @@
 
 ![Status line preview](docs/preview.png)
 
-Context, rate limits and session inventory in the Claude Code status line. Part of the [Koder SpA Claude Code collection](https://github.com/Koder-SpA/claude-mods).
+Context, rate limits and session inventory in the Claude Code status line. More Claude Code mods at [koderspa.com/es/mods](https://koderspa.com/es/mods).
 
 ```
 🕐 18:30  📁 …/Projects/koderspa  🤖 Opus 5/high  ⚡  🧠  cache 99%  ⎇ main*
