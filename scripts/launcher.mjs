@@ -11,7 +11,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), ".claude");
-// The plugin ships from its own marketplace and from the claude-mods one.
+// Marketplaces the plugin can be installed from; the first one found wins.
 const MARKETPLACES = ["koder-statusline", "koderspa"];
 const NAME = "statusline";
 // The plugin was called cost-dashboard until 3.0.0.
